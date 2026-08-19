@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fastapi-argocd
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: fastapi-argocd
+  template:
+    metadata:
+      labels:
+        app: fastapi-argocd
+    spec:
+      containers:
+      - name: fastapi
+        image: ghcr.io/juanfbgs/fastapi-argocd:latest
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 8000
+        env:
+          - name: CLUSTER_NAME
+            value: "minikube"
+          - name: POD_NAMESPACE
+            valueFrom:
+              fieldRef:
+                fieldPath: metadata.namespace
