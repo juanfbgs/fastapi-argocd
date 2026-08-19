@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cluster & Argo CD Dashboard</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 40px; background: #f4f6f8; }
+        .card { background: white; border-radius: 8px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        h1 { color: #2c3e50; }
+        .status { display: inline-block; padding: 4px 8px; border-radius: 4px; color: white; font-weight: bold; }
+        .healthy { background-color: #27ae60; }
+        .synced { background-color: #2980b9; }
+        ul { list-style-type: none; padding: 0; }
+        li { padding: 8px 0; border-bottom: 1px solid #eee; }
+    </style>
+</head>
+<body>
+    <h1>Kubernetes & Argo CD Overview</h1>
+
+    <div class="card">
+        <h2>Cluster Environment</h2>
+        <p><strong>Cluster Name:</strong> {{ cluster_name }}</p>
+        <p><strong>Namespace:</strong> {{ namespace }}</p>
+        <p><strong>Pod Hostname:</strong> {{ hostname }}</p>
+    </div>
+
+    <div class="card">
+        <h2>Tracked Applications</h2>
+        <ul>
+        {% for app in apps %}
+            <li>
+                <strong>{{ app.name }}</strong> — 
+                <span class="status healthy">{{ app.health }}</span>
+                <span class="status synced">{{ app.sync }}</span>
+                <br><small>Repo: {{ app.repo }}</small>
+            </li>
+        {% endfor %}
+        </ul>
+    </div>
+</body>
+</html>
